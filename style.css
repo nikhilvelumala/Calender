@@ -1,0 +1,188 @@
+ :root {
+            --primary-color: #4361ee;
+            --secondary-color: #3f37c9;
+            --light-color: #f8f9fa;
+            --dark-color: #212529;
+            --success-color: #4cc9f0;
+            --warning-color: #f6be23;
+            --danger-color: #f6501e;
+            --info-color: #4895ef;
+        }
+        
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background-color: #f5f7fb;
+            color: #333;
+            padding: 20px;
+        }
+        
+        .calendar-container {
+            background-color: white;
+            border-radius: 12px;
+            box-shadow: 0 4px 20px rgba(0, 0, 0, 0.08);
+            overflow: hidden;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+        
+        .calendar-header {
+            background-color: var(--primary-color);
+            color: white;
+            padding: 1.5rem;
+            border-radius: 12px 12px 0 0;
+        }
+        
+        .calendar-nav button {
+            background: rgba(255, 255, 255, 0.2);
+            border: none;
+            color: white;
+            border-radius: 8px;
+            padding: 0.5rem 1rem;
+            transition: all 0.3s;
+        }
+        
+        .calendar-nav button:hover {
+            background: rgba(255, 255, 255, 0.3);
+        }
+        
+        .calendar-weekdays {
+            background-color: #f0f2f5;
+            font-weight: 600;
+            color: #5a6270;
+            display: grid;
+            grid-template-columns: repeat(7, 1fr);
+        }
+        
+        .calendar-weekdays > div {
+            padding: 1rem 0.5rem;
+            text-align: center;
+        }
+        
+        .calendar-days {
+            display: grid;
+            grid-template-columns: repeat(7, 1fr);
+        }
+        
+        .calendar-days .day {
+            border: 1px solid #eaeaea;
+            min-height: 100px;
+            padding: 0.4rem;
+            transition: all 0.2s;
+            position: relative;
+            aspect-ratio: 1 / 1; /* Ensures square shape */
+        }
+        
+        .calendar-days .day:hover {
+            background-color: #f9f9f9;
+        }
+        
+        .calendar-days .day.other-month {
+            color: #adb5bd;
+            background-color: #f8f9fa;
+            opacity: 0.6;
+        }
+        
+        .calendar-days .day.today {
+            background-color: #e8f4ff;
+            border: 2px solid var(--primary-color);
+        }
+        
+        .day-number {
+            font-weight: 600;
+            margin-bottom: 0.3rem;
+            font-size: 0.9rem;
+        }
+        
+        .event {
+            font-size: 0.7rem;
+            padding: 0.2rem 0.4rem;
+            margin-bottom: 0.2rem;
+            border-radius: 3px;
+            color: white;
+            overflow: hidden;
+            text-overflow: ellipsis;
+            white-space: nowrap;
+            cursor: pointer;
+        }
+        
+        .event:hover {
+            opacity: 0.9;
+        }
+        
+        .event-more {
+            font-size: 0.65rem;
+            color: var(--primary-color);
+            font-weight: 600;
+            margin-top: 0.2rem;
+            cursor: pointer;
+        }
+        
+        .event-conflict {
+            border-left: 3px solid var(--danger-color);
+        }
+        
+        .event-details {
+            background-color: white;
+            border-radius: 12px;
+            box-shadow: 0 4px 20px rgba(0, 0, 0, 0.08);
+            padding: 1.5rem;
+            margin-top: 2rem;
+        }
+        
+        .event-color {
+            width: 20px;
+            height: 20px;
+            border-radius: 50%;
+            display: inline-block;
+            margin-right: 0.5rem;
+        }
+        
+        .event-list-item {
+            padding: 0.75rem 1rem;
+            border-left: 4px solid;
+            margin-bottom: 0.75rem;
+            border-radius: 0 8px 8px 0;
+            background-color: #f8f9fa;
+            transition: all 0.2s;
+        }
+        
+        .event-list-item:hover {
+            transform: translateX(5px);
+            background-color: #e9ecef;
+        }
+        
+        @media (max-width: 768px) {
+            .calendar-days .day {
+                min-height: 80px;
+                padding: 0.3rem;
+            }
+            
+            .event {
+                font-size: 0.6rem;
+                padding: 0.15rem 0.3rem;
+            }
+            
+            .day-number {
+                font-size: 0.8rem;
+            }
+        }
+        
+        @media (max-width: 576px) {
+            .calendar-days .day {
+                min-height: 60px;
+                padding: 0.2rem;
+            }
+            
+            .day-number {
+                font-size: 0.75rem;
+            }
+            
+            .event {
+                display: none;
+            }
+            
+            .event-more {
+                display: block;
+            }
+        }
+   
